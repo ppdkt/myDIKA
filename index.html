@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>myDIKA</title>
+<meta name="theme-color" content="#0B5D2E">
+<meta name="description" content="myDIKA — Data Induk Khatam Al-Quran, PPD Kuala Terengganu">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="myDIKA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#0B5D2E;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:min(78vw,340px);height:auto}
+  h1{display:none}
+  p{margin:4px 0;color:#475569;font-size:14px}
+  .sp{width:34px;height:34px;border:4px solid #d1e7d6;border-top-color:#0B5D2E;border-radius:50%;animation:r 1s linear infinite;margin:22px auto 0}
+  @keyframes r{to{transform:rotate(360deg)}}
+  a{color:#0B5D2E;font-weight:700}
+  #manual{display:none;margin-top:18px;font-size:13px}
+</style>
+</head>
+<body>
+  <img src="logo.png" alt="myDIKA — Tasmik Digital">
+  <h1>myDIKA</h1>
+  <p id="nama">Data Induk Khatam Al-Quran</p>
+  <p>PPD Kuala Terengganu</p>
+  <div class="sp"></div>
+  <div id="manual">Tidak dibuka? <a id="go" href="#">Tekan di sini</a></div>
+
+<script>
+/* ======================================================================
+   ⚙️ TETAPAN — ubah SATU baris ini sahaja:
+   Tampal pautan Web App Apps Script myDIKA (berakhir dengan /exec)
+   ====================================================================== */
+var WEBAPP_URL = "TAMPAL_PAUTAN_WEB_APP_DI_SINI";
+
+/* ---------------------------------------------------------------------- */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var k = (q.get('k') || '').trim();
+  var dariIkon = q.get('app') === '1';
+  try {
+    if (k) localStorage.setItem('mydika_k', k);                 /* ingat sekolah untuk ikon skrin utama */
+    else if (dariIkon) k = localStorage.getItem('mydika_k') || '';
+  } catch (e) {}
+  var url = WEBAPP_URL + (k ? '?k=' + encodeURIComponent(k) : '');
+  var a = document.getElementById('go'); a.href = url;
+  if (WEBAPP_URL.indexOf('script.google.com') < 0) {
+    document.querySelector('.sp').style.display = 'none';
+    document.getElementById('nama').textContent = '⚠️ WEBAPP_URL belum ditetapkan dalam index.html';
+    return;
+  }
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  setTimeout(function () { location.replace(url); }, 350);
+  setTimeout(function () { document.getElementById('manual').style.display = 'block'; }, 4000);
+})();
+</script>
+</body>
+</html>
